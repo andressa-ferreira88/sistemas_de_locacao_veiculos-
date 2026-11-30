@@ -54,7 +54,15 @@
       "id": "oXTamcMvedE"
     }
   ],
-  "manutencoes": [],
+  "manutencoes": [
+    {
+      "data": "0082-02-10",
+      "descricao": "troca de 0leo",
+      "valor": 8520,
+      "veiculoId": "TWfwsxcpR08",
+      "id": "eT_n_py4-Mk"
+    }
+  ],
   "clientes": [
     {
       "nome": "Andressa Ferreira",
@@ -65,6 +73,16 @@
       "email": "andressaferreiradasilva740@gmail.com",
       "endereco": "Rua sao luis",
       "id": "mMsGPOcPL1E"
+    },
+    {
+      "nome": "oão Silva",
+      "cpf": "00000000001",
+      "cnh": "00000000001",
+      "validadeCnh": "2020-02-10",
+      "telefone": "66999942685",
+      "email": "andressaferreiradasilva740@gmail.com",
+      "endereco": "Rua sao luis",
+      "id": "TPKOZBM9xyQ"
     }
   ],
   "locacoes": [],

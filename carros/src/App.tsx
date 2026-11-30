@@ -4,6 +4,8 @@ import {
   Routes,
   Route
 } from "react-router-dom";
+import { ManutencaoList } from "./pages/manutencoes/ManutencaoList";
+import { ManutencaoForm } from "./pages/manutencoes/ManutencaoForm";
 
 import { ClienteList } from "./pages/clientes/ClienteList";
 import { ClienteForm } from "./pages/clientes/ClienteForm";
@@ -35,7 +37,8 @@ function App() {
           { label: "Categorias", path: "/categorias" },
           { label: "Modelos", path: "/modelos" },
           { label: "Veículos", path: "/veiculos" },
-          { label: "Clientes", path: "/clientes" }
+          { label: "Clientes", path: "/clientes" },
+          { label: "Manutenções", path: "/manutencoes" }
         ]}
       />
 
@@ -116,6 +119,21 @@ function App() {
         <Route
           path="/clientes/editar/:id"
           element={<ClienteForm key="editar-cliente" />}
+        />
+
+        <Route
+          path="/manutencoes"
+          element={<ManutencaoList />}
+        />
+
+        <Route
+          path="/manutencoes/novo"
+          element={<ManutencaoForm key="nova-manutencao" />}
+        />
+
+        <Route
+          path="/manutencoes/editar/:id"
+          element={<ManutencaoForm key="editar-manutencao" />}
         />
       </Routes>
 
