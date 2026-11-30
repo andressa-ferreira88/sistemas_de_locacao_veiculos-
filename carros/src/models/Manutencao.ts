@@ -5,11 +5,16 @@ export interface Manutencao {
   descricao: string;
   valor: number;
   veiculoId: string;
+  status?: StatusManutencao;
 }
 
 export const manutencaoInicial: Manutencao = {
   data: "",
   descricao: "",
   valor: 0,
-  veiculoId: ""
+  veiculoId: "",
+  status: "CONCLUIDA"
 };
+export type StatusManutencao =
+  | "EM_ANDAMENTO"
+  | "CONCLUIDA";
