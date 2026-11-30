@@ -124,5 +124,44 @@ npm run build
 npm run lint
 ```
 
+## Telas do sistema
 
+### Tela inicial
 
+![Tela inicial](carros/public/telainicial_suzukaveiculos.png)
+
+### Marcas
+
+![Marcas](carros/public/marca_suzukaveiculos.png)
+
+### Categorias
+
+![Categorias](carros/public/categoria_suzukaveiculos.png)
+
+### Cadastro de categoria
+
+![Cadastro de categoria](carros/public/cadastrar_suzukav.png)
+
+### Modelos
+
+![Modelos](carros/public/modelos.png)
+
+### Veículos
+
+![Veículos](carros/public/veiculos.png)
+
+### Clientes
+
+![Clientes](carros/public/clientes.png)
+
+### Manutenções
+
+![Manutenções](carros/public/manuten%C3%A7oes.png)
+
+### Locações
+
+![Locações](carros/public/loc.png)
+
+### Detalhes da locação
+
+![Detalhes da locação](carros/public/loca%C3%A7ao.png)
