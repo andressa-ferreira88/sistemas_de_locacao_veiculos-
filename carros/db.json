@@ -27,22 +27,22 @@
   ],
   "modelos": [
     {
-      "id": "1",
-      "nome": "Gol",
-      "ano": 2024,
+      "nome": "Toyota Corolla",
+      "ano": 2026,
       "marcaId": "1",
-      "categoriaId": "1"
+      "categoriaId": "dEtZHxJmzSo",
+      "id": "SNX8Ae0WjPU"
     }
   ],
   "veiculos": [
     {
-      "id": "1",
-      "chassi": "9BWZZZ377VT004251",
-      "placa": "ABC1D23",
-      "anoFabricacao": 2024,
-      "cor": "Prata",
-      "kmRodado": 15000,
-      "modeloId": "1"
+      "chassi": "99999",
+      "placa": "88888888888888",
+      "anoFabricacao": 2026,
+      "cor": "rosa claro",
+      "kmRodado": 78,
+      "modeloId": "SNX8Ae0WjPU",
+      "id": "TWfwsxcpR08"
     }
   ],
   "manutencoes": [],
