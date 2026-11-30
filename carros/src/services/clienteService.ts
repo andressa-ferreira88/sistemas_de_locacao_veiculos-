@@ -111,7 +111,7 @@ export const clienteService = {
     const resposta = await api.get<{ id: string }[]>(
       "/locacoes",
       {
-        params: { clienteId: id }
+        params: { _where: JSON.stringify({ clienteId: { eq: id } }) }
       }
     );
 

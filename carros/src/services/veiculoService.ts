@@ -129,11 +129,11 @@ export const veiculoService = {
   excluir: async (id: string): Promise<void> => {
     const [manutencoes, locacoes] = await Promise.all([
       api.get<{ id: string }[]>("/manutencoes", {
-        params: { veiculoId: id }
+        params: { _where: JSON.stringify({ veiculoId: { eq: id } }) }
       }),
 
       api.get<{ id: string }[]>("/locacoes", {
-        params: { veiculoId: id }
+        params: { _where: JSON.stringify({ veiculoId: { eq: id } }) }
       })
     ]);
 

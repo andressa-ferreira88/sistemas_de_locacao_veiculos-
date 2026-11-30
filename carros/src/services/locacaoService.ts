@@ -372,7 +372,7 @@ export const locacaoService = {
       ["contratos", "vistorias", "pagamentos", "notasFiscais"]
         .map((recurso) =>
           api.get<{ id: string }[]>(`/${recurso}`, {
-            params: { locacaoId: id }
+            params: { _where: JSON.stringify({ locacaoId: { eq: id } }) }
           })
         )
     );
