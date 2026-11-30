@@ -4,6 +4,8 @@ import {
   Routes,
   Route
 } from "react-router-dom";
+
+import { ManutencaoHistorico } from "./pages/manutencoes/ManutencaoHistorico";
 import { ManutencaoList } from "./pages/manutencoes/ManutencaoList";
 import { ManutencaoForm } from "./pages/manutencoes/ManutencaoForm";
 
@@ -134,6 +136,10 @@ function App() {
         <Route
           path="/manutencoes/editar/:id"
           element={<ManutencaoForm key="editar-manutencao" />}
+        />
+        <Route
+          path="/veiculos/:veiculoId/manutencoes"
+          element={<ManutencaoHistorico />}
         />
       </Routes>
 

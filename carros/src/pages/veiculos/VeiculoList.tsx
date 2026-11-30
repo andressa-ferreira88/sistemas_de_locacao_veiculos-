@@ -147,7 +147,20 @@ export function VeiculoList() {
               header: "Quilometragem",
               render: (veiculo) =>
                 `${veiculo.kmRodado.toLocaleString("pt-BR")} km`
+            },
+            {
+              header: "Histórico",
+              render: (veiculo) => (
+                <Button
+                  label="Histórico"
+                  variant="secondary"
+                  onClick={() =>
+                    navigate(`/veiculos/${veiculo.id}/manutencoes`)
+                  }
+                />
+              )
             }
+
           ]}
           data={veiculos}
           onEdit={(veiculo) =>
