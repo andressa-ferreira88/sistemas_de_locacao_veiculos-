@@ -5,6 +5,9 @@ import {
   Route
 } from "react-router-dom";
 
+import { ClienteList } from "./pages/clientes/ClienteList";
+import { ClienteForm } from "./pages/clientes/ClienteForm";
+
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/home";
 
@@ -31,7 +34,8 @@ function App() {
           { label: "Marcas", path: "/marcas" },
           { label: "Categorias", path: "/categorias" },
           { label: "Modelos", path: "/modelos" },
-          { label: "Veículos", path: "/veiculos" }
+          { label: "Veículos", path: "/veiculos" },
+          { label: "Clientes", path: "/clientes" }
         ]}
       />
 
@@ -99,6 +103,20 @@ function App() {
           element={<VeiculoForm key="editar-veiculo" />}
         />
 
+        <Route
+          path="/clientes"
+          element={<ClienteList />}
+        />
+
+        <Route
+          path="/clientes/novo"
+          element={<ClienteForm key="novo-cliente" />}
+        />
+
+        <Route
+          path="/clientes/editar/:id"
+          element={<ClienteForm key="editar-cliente" />}
+        />
       </Routes>
 
     </BrowserRouter>

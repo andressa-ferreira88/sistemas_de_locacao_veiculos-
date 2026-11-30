@@ -55,7 +55,18 @@
     }
   ],
   "manutencoes": [],
-  "clientes": [],
+  "clientes": [
+    {
+      "nome": "Andressa Ferreira",
+      "cpf": "083.442.151-88",
+      "cnh": "66658965413",
+      "validadeCnh": "2005-02-10",
+      "telefone": "66999942685",
+      "email": "andressaferreiradasilva740@gmail.com",
+      "endereco": "Rua sao luis",
+      "id": "mMsGPOcPL1E"
+    }
+  ],
   "locacoes": [],
   "contratos": [],
   "vistorias": [],
