@@ -1,10 +1,12 @@
-import { DevolucaoForm } from "./pages/locacoes/DevolucaoForm";
 
 import {
   BrowserRouter,
   Routes,
   Route
 } from "react-router-dom";
+import { LocacaoDetalhe } from "./pages/locacoes/LocacaoDetalhe";
+import { DevolucaoForm } from "./pages/locacoes/DevolucaoForm";
+
 import { LocacaoList } from "./pages/locacoes/LocacaoList";
 import { LocacaoForm } from "./pages/locacoes/LocacaoForm";
 
@@ -35,7 +37,7 @@ function App() {
     <BrowserRouter>
 
       <Navbar
-        title="Suzuka Veículos"
+        title="Locadora de Veículos"
         items={[
           { label: "Início", path: "/" },
           { label: "Marcas", path: "/marcas" },
@@ -45,6 +47,7 @@ function App() {
           { label: "Clientes", path: "/clientes" },
           { label: "Manutenções", path: "/manutencoes" },
           { label: "Locações", path: "/locacoes" }
+
         ]}
       />
 
@@ -154,7 +157,15 @@ function App() {
           path="/locacoes/novo"
           element={<LocacaoForm />}
         />
-        <Route path="/locacoes/devolucao/:id" element={<DevolucaoForm />} />
+        <Route
+          path="/locacoes/detalhes/:id"
+          element={<LocacaoDetalhe />}
+        />
+        <Route
+          path="/locacoes/devolucao/:id"
+          element={<DevolucaoForm />}
+        />
+
       </Routes>
 
     </BrowserRouter>

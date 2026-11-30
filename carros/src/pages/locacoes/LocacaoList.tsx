@@ -98,14 +98,22 @@ export function LocacaoList() {
             },
             {
               header: "Ações",
-              render: (item) =>
-                item.status === "ABERTA" ? (
+              render: (item) => (
+                <div className="d-flex gap-2">
                   <Button
-                    label="Devolver"
-                    variant="success"
-                    onClick={() => navigate(`/locacoes/devolucao/${item.id}`)}
+                    label="Detalhes"
+                    variant="primary"
+                    onClick={() => navigate(`/locacoes/detalhes/${item.id}`)}
                   />
-                ) : "-"
+                  {item.status === "ABERTA" && (
+                    <Button
+                      label="Devolver"
+                      variant="success"
+                      onClick={() => navigate(`/locacoes/devolucao/${item.id}`)}
+                    />
+                  )}
+                </div>
+              )
             }
           ]}
           data={locacoes}

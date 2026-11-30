@@ -1,24 +1,8 @@
 {
   "marcas": [
     {
-      "id": "1",
-      "nome": "Volkswagen"
-    },
-    {
-      "id": "2",
-      "nome": "Toyota"
-    },
-    {
-      "id": "3",
-      "nome": "Fiat"
-    },
-    {
-      "id": "4",
-      "nome": "Hyundai"
-    },
-    {
-      "id": "5",
-      "nome": "Chevrolet"
+      "nome": "toyota",
+      "id": "zUiC38x6REU"
     }
   ],
   "categorias": [
@@ -262,6 +246,18 @@
       "kmDevolucao": 8350,
       "valorTotal": 720,
       "status": "FINALIZADA"
+    },
+    {
+      "clienteId": "2",
+      "veiculoId": "6",
+      "dataRetirada": "2026-12-31T09:55",
+      "dataDevolucaoPrevista": "2027-01-18T12:55",
+      "kmRetirada": 9000,
+      "status": "FINALIZADA",
+      "valorTotal": 3750,
+      "id": "-dTGG5nwWqo",
+      "dataDevolucaoReal": "2027-01-14T11:00",
+      "kmDevolucao": 9000
     }
   ],
   "contratos": [
@@ -278,6 +274,13 @@
       "dataEmissao": "2026-11-21",
       "termos": "O cliente deverá devolver o veículo conforme as condições da locação e da vistoria de retirada.",
       "locacaoId": "2"
+    },
+    {
+      "numero": "CT--dTGG5nwWqo",
+      "dataEmissao": "2026-11-30",
+      "termos": "O cliente deverá devolver o veículo conforme as condições da locação.",
+      "locacaoId": "-dTGG5nwWqo",
+      "id": "UO4KaR59Yx4"
     }
   ],
   "vistorias": [
@@ -307,9 +310,45 @@
       "nivelCombustivel": "CHEIO",
       "observacoes": "Veículo devolvido sem avarias.",
       "locacaoId": "2"
+    },
+    {
+      "tipo": "RETIRADA",
+      "data": "2026-12-31T09:55",
+      "km": 9000,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "hhhh",
+      "locacaoId": "-dTGG5nwWqo",
+      "id": "meN6N-pRJRc"
+    },
+    {
+      "tipo": "DEVOLUCAO",
+      "data": "2027-01-14T11:00",
+      "km": 9000,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "usado ",
+      "locacaoId": "-dTGG5nwWqo",
+      "id": "bN0eYRmlrkA"
     }
   ],
-  "pagamentos": [],
-  "notasFiscais": [],
+  "pagamentos": [
+    {
+      "data": "2026-11-24",
+      "valor": 250,
+      "forma": "PIX",
+      "status": "PAGO",
+      "locacaoId": "-dTGG5nwWqo",
+      "id": "nrJgRZ12HEM"
+    }
+  ],
+  "notasFiscais": [
+    {
+      "numero": "NF-510a102e-ae40-46ab-9f61-0c5644d9f134",
+      "serie": "1",
+      "dataEmissao": "2026-11-30T13:01:47.271Z",
+      "valor": 3750,
+      "locacaoId": "-dTGG5nwWqo",
+      "id": "ajTCxQXBgFs"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
