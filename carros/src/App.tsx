@@ -1,9 +1,11 @@
-
 import {
   BrowserRouter,
   Routes,
   Route
 } from "react-router-dom";
+
+import { ModeloList } from "./pages/modelos/ModeloList";
+import { ModeloForm } from "./pages/modelos/ModeloForm";
 
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/home";
@@ -23,7 +25,8 @@ function App() {
         items={[
           { label: "Início", path: "/" },
           { label: "Marcas", path: "/marcas" },
-          { label: "Categorias", path: "/categorias" }
+          { label: "Categorias", path: "/categorias" },
+          { label: "Modelos", path: "/modelos" }
         ]}
       />
 
@@ -60,6 +63,10 @@ function App() {
           path="/categorias/editar/:id"
           element={<CategoriaForm />}
         />
+
+        <Route path="/modelos" element={<ModeloList />} />
+        <Route path="/modelos/novo" element={<ModeloForm />} />
+        <Route path="/modelos/editar/:id" element={<ModeloForm />} />
 
       </Routes>
 

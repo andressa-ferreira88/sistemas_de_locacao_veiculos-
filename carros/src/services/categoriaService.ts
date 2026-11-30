@@ -46,7 +46,7 @@ export const categoriaService = {
     const resposta = await api.get<{ id: string }[]>(
       "/modelos",
       {
-        params: { categoriaId: id }
+        params: { _where: JSON.stringify({ categoriaId: { eq: id } }) }
       }
     );
 

@@ -34,7 +34,7 @@ export const marcaService = {
     const resposta = await api.get<{ id: string }[]>(
       "/modelos",
       {
-        params: { marcaId: id }
+        params: { _where: JSON.stringify({ marcaId: { eq: id } }) }
       }
     );
 

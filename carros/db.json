@@ -1,6 +1,10 @@
 {
   "marcas": [
     {
+      "id": "1",
+      "nome": "Volkswagen"
+    },
+    {
       "nome": "fiat",
       "id": "NRAl7peoa_0"
     },
@@ -26,7 +30,7 @@
       "id": "1",
       "nome": "Gol",
       "ano": 2024,
-      "marcaId": null,
+      "marcaId": "1",
       "categoriaId": "1"
     }
   ],
