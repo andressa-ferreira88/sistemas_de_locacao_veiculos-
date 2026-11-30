@@ -161,6 +161,7 @@ export function ManutencaoList() {
                                 manutencao.status === "EM_ANDAMENTO"
                                     ? "Em andamento"
                                     : "Concluída"
+
                         }
                     ]}
                     data={manutencoes}

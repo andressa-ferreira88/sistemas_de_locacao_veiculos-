@@ -83,11 +83,92 @@
       "email": "andressaferreiradasilva740@gmail.com",
       "endereco": "Rua sao luis",
       "id": "TPKOZBM9xyQ"
+    },
+    {
+      "nome": "Felipinho da bl",
+      "cpf": "04863147155",
+      "cnh": "22222541932",
+      "validadeCnh": "2029-05-23",
+      "telefone": "66996792675",
+      "email": "mrsk@gmail.com",
+      "endereco": "gdxfgdhdfghdf",
+      "id": "M76MqFq3nfI"
     }
   ],
-  "locacoes": [],
-  "contratos": [],
-  "vistorias": [],
+  "locacoes": [
+    {
+      "clienteId": "M76MqFq3nfI",
+      "veiculoId": "TWfwsxcpR08",
+      "dataRetirada": "2026-12-01T00:04",
+      "dataDevolucaoPrevista": "2026-12-12T04:59",
+      "kmRetirada": 78,
+      "status": "FINALIZADA",
+      "valorTotal": 150000000000,
+      "id": "bpmCg8ME9-8",
+      "dataDevolucaoReal": "2026-12-03T01:11",
+      "kmDevolucao": 78
+    },
+    {
+      "clienteId": "M76MqFq3nfI",
+      "veiculoId": "oXTamcMvedE",
+      "dataRetirada": "2026-12-01T05:10",
+      "dataDevolucaoPrevista": "2026-12-09T05:08",
+      "kmRetirada": 8,
+      "status": "FINALIZADA",
+      "valorTotal": 57950000000000,
+      "id": "MjrYTdeXMrs",
+      "dataDevolucaoReal": "2030-02-02T02:11",
+      "kmDevolucao": 8
+    },
+    {
+      "clienteId": "M76MqFq3nfI",
+      "veiculoId": "TWfwsxcpR08",
+      "dataRetirada": "2027-04-29T03:10",
+      "dataDevolucaoPrevista": "2028-07-29T06:14",
+      "kmRetirada": 78,
+      "status": "ABERTA",
+      "valorTotal": 22900000000000,
+      "id": "h50wsgjbIVA"
+    }
+  ],
+  "contratos": [
+    {
+      "numero": "CT-h50wsgjbIVA",
+      "dataEmissao": "2026-11-30",
+      "termos": "O cliente deverá devolver o veículo conforme as condições da locação.",
+      "locacaoId": "h50wsgjbIVA",
+      "id": "PjaD0YNF0bU"
+    }
+  ],
+  "vistorias": [
+    {
+      "tipo": "DEVOLUCAO",
+      "data": "2026-12-03T01:11",
+      "km": 78,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "",
+      "locacaoId": "bpmCg8ME9-8",
+      "id": "X3-T9OGVAKg"
+    },
+    {
+      "tipo": "RETIRADA",
+      "data": "2027-04-29T03:10",
+      "km": 78,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "",
+      "locacaoId": "h50wsgjbIVA",
+      "id": "CDXRZMsQN_Y"
+    },
+    {
+      "tipo": "DEVOLUCAO",
+      "data": "2030-02-02T02:11",
+      "km": 8,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "",
+      "locacaoId": "MjrYTdeXMrs",
+      "id": "pGmnGIhrpJs"
+    }
+  ],
   "pagamentos": [],
   "notasFiscais": [],
   "$schema": "./node_modules/json-server/schema.json"

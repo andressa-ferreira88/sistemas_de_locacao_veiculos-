@@ -1,300 +1,287 @@
-
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { locacaoService } from "../../services/locacaoService";
-import { manutencaoService } from "../../services/manutencaoService";
 
 import { Input } from "../../components/Input";
 import { Select } from "../../components/Select";
+import { TextArea } from "../../components/TextArea";
 import { Button } from "../../components/Button";
-import { Alert } from "../../components/Alert";
 import { Card } from "../../components/Card";
+import { Alert } from "../../components/Alert";
 
 import type { Cliente } from "../../models/Cliente";
 import type { Veiculo } from "../../models/Veiculo";
 import type { Modelo } from "../../models/Modelo";
 import type { Categoria } from "../../models/Categoria";
-import type { Locacao } from "../../models/Locacao";
 
 import {
-    locacaoInicial,
-    calcularDiarias,
-    calcularValorLocacao
+  locacaoInicial,
+  calcularDiarias,
+  calcularValorLocacao
 } from "../../models/Locacao";
 
+import {
+  vistoriaInicial,
+  niveisCombustivel
+} from "../../models/Vistoria";
+
 import { clienteService } from "../../services/clienteService";
-import { veiculoService } from "../../services/veiculoService";
 import { modeloService } from "../../services/modeloService";
 import { categoriaService } from "../../services/categoriaService";
+import { locacaoService } from "../../services/locacaoService";
 
 export function LocacaoForm() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const [locacao, setLocacao] =
-        useState<Locacao>(locacaoInicial);
+  const [locacao, setLocacao] = useState(locacaoInicial);
+  const [vistoria, setVistoria] = useState(vistoriaInicial);
 
-    const [clientes, setClientes] = useState<Cliente[]>([]);
-    const [veiculos, setVeiculos] = useState<Veiculo[]>([]);
-    const [modelos, setModelos] = useState<Modelo[]>([]);
-    const [categorias, setCategorias] = useState<Categoria[]>([]);
-    const [indisponiveis, setIndisponiveis] =
-        useState<string[]>([]);
+  const [clientes, setClientes] = useState<Cliente[]>([]);
+  const [veiculos, setVeiculos] = useState<Veiculo[]>([]);
+  const [modelos, setModelos] = useState<Modelo[]>([]);
+  const [categorias, setCategorias] = useState<Categoria[]>([]);
 
-    const [erro, setErro] = useState("");
-    const [mensagem, setMensagem] = useState("");
-    const [carregando, setCarregando] = useState(true);
-    const [validando, setValidando] = useState(false);
+  const [erro, setErro] = useState("");
+  const [carregando, setCarregando] = useState(true);
+  const [salvando, setSalvando] = useState(false);
+  const [falha, setFalha] = useState(false);
 
-    useEffect(() => {
-        let ativo = true;
+  useEffect(() => {
+    Promise.all([
+      clienteService.listar(),
+      locacaoService.listarDisponiveis(),
+      modeloService.listar(),
+      categoriaService.listar()
+    ])
+      .then(([c, v, m, cat]) => {
+        setClientes(c);
+        setVeiculos(v);
+        setModelos(m);
+        setCategorias(cat);
+      })
+      .catch(() => {
+        setErro("Erro ao carregar os dados.");
+        setFalha(true);
+      })
+      .finally(() => setCarregando(false));
+  }, []);
 
-Promise.all([
-  clienteService.listar(),
-  veiculoService.listar(),
-  modeloService.listar(),
-  categoriaService.listar(),
-  locacaoService.listarAbertas(),
-  manutencaoService.listar()
-])
-  .then(([
-    clientes,
-    veiculos,
-    modelos,
-    categorias,
-    locacoesAbertas,
-    manutencoes
-  ]) => {
-    if (!ativo) return;
+  const veiculo = veiculos.find(
+    (item) => item.id === locacao.veiculoId
+  );
 
-    setClientes(clientes);
-    setVeiculos(veiculos);
-    setModelos(modelos);
-    setCategorias(categorias);
+  const modelo = modelos.find(
+    (item) => item.id === veiculo?.modeloId
+  );
 
-    const idsLocados = locacoesAbertas.map(
-      (locacao) => locacao.veiculoId
+  const categoria = categorias.find(
+    (item) => item.id === modelo?.categoriaId
+  );
+
+  const diaria = categoria?.valorLocacao ?? 0;
+
+  const diarias = calcularDiarias(
+    locacao.dataRetirada,
+    locacao.dataDevolucaoPrevista
+  );
+
+  const total = calcularValorLocacao(
+    locacao.dataRetirada,
+    locacao.dataDevolucaoPrevista,
+    diaria
+  );
+
+  function selecionarVeiculo(id: string) {
+    const selecionado = veiculos.find(
+      (item) => item.id === id
     );
 
-    const idsManutencao = manutencoes
-      .filter(
-        (item) => item.status === "EM_ANDAMENTO"
-      )
-      .map((item) => item.veiculoId);
+    setLocacao({
+      ...locacao,
+      veiculoId: id
+    });
 
-    setIndisponiveis([
-      ...idsLocados,
-      ...idsManutencao
-    ]);
-  })
-  .catch(() => {
-    if (ativo) setErro("Erro ao carregar os dados da locação.");
-  })
-  .finally(() => {
-    if (ativo) setCarregando(false);
-  });
+    setVistoria({
+      ...vistoria,
+      km: selecionado?.kmRodado ?? 0
+    });
+  }
 
-        return () => {
-            ativo = false;
-        };
-    }, []);
+  async function salvar(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-    const veiculoSelecionado = veiculos.find(
-        (veiculo) => veiculo.id === locacao.veiculoId
-    );
+    if (salvando || carregando || falha) return;
 
-    const modeloSelecionado = modelos.find(
-        (modelo) =>
-            modelo.id === veiculoSelecionado?.modeloId
-    );
+    setErro("");
+    setSalvando(true);
 
-    const categoriaSelecionada = categorias.find(
-        (categoria) =>
-            categoria.id === modeloSelecionado?.categoriaId
-    );
-
-    const valorDiaria = categoriaSelecionada?.valorLocacao ?? 0;
-
-    const diarias = calcularDiarias(
-        locacao.dataRetirada,
-        locacao.dataDevolucaoPrevista
-    );
-
-    const valorTotal = calcularValorLocacao(
-        locacao.dataRetirada,
-        locacao.dataDevolucaoPrevista,
-        valorDiaria
-    );
-
-    function formatarValor(valor: number): string {
-        return valor.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
+    try {
+      await locacaoService.criar(locacao, vistoria);
+      navigate("/locacoes");
+    } catch (error) {
+      setErro(
+        error instanceof Error
+          ? error.message
+          : "Erro ao registrar a locação."
+      );
+    } finally {
+      setSalvando(false);
     }
+  }
 
-    function buscarNomeModelo(modeloId: string): string {
-        return modelos.find(
-            (modelo) => modelo.id === modeloId
-        )?.nome ?? "Modelo não encontrado";
-    }
+  return (
+    <main className="container py-4">
+      <Card title="Nova locação">
 
-    async function simular(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
+        {erro && <Alert type="danger" message={erro} />}
 
-        if (validando) return;
+        {carregando ? (
+          <p>Carregando...</p>
+        ) : falha ? (
+          <Button
+            label="Voltar"
+            onClick={() => navigate("/locacoes")}
+          />
+        ) : (
+          <form onSubmit={salvar}>
 
-        setErro("");
-        setMensagem("");
-        setValidando(true);
+            <Select
+              label="Cliente"
+              name="clienteId"
+              value={locacao.clienteId}
+              options={clientes.map((item) => ({
+                value: item.id ?? "",
+                label: item.nome
+              }))}
+              onChange={(value) =>
+                setLocacao({ ...locacao, clienteId: value })
+              }
+            />
 
-        try {
-            const dados = await locacaoService.validarAbertura(locacao);
+            <Select
+              label="Veículo disponível"
+              name="veiculoId"
+              value={locacao.veiculoId}
+              options={veiculos.map((item) => ({
+                value: item.id ?? "",
+                label: `${item.placa} - ${
+                  modelos.find(
+                    (m) => m.id === item.modeloId
+                  )?.nome ?? ""
+                }`
+              }))}
+              onChange={selecionarVeiculo}
+            />
 
-            setMensagem(
-                "Locação válida. Valor previsto: " +
-                formatarValor(dados.valorTotal)
-            );
-        } catch (error) {
-            setErro(
-                error instanceof Error
-                    ? error.message
-                    : "Não foi possível validar a locação."
-            );
-        } finally {
-            setValidando(false);
-        }
-    }
+            <div className="row">
+              <div className="col-md-6">
+                <Input
+                  label="Data da retirada"
+                  name="dataRetirada"
+                  type="datetime-local"
+                  value={locacao.dataRetirada}
+                  onChange={(value) =>
+                    setLocacao({
+                      ...locacao,
+                      dataRetirada: value
+                    })
+                  }
+                />
+              </div>
 
-    return (
-        <main className="container py-4">
+              <div className="col-md-6">
+                <Input
+                  label="Devolução prevista"
+                  name="dataDevolucaoPrevista"
+                  type="datetime-local"
+                  value={locacao.dataDevolucaoPrevista}
+                  onChange={(value) =>
+                    setLocacao({
+                      ...locacao,
+                      dataDevolucaoPrevista: value
+                    })
+                  }
+                />
+              </div>
+            </div>
 
-            <Card title="Nova locação">
+            <Card title="Vistoria de retirada">
 
-                {erro && (
-                    <Alert type="danger" message={erro} />
-                )}
+              <Input
+                label="Quilometragem"
+                name="km"
+                type="number"
+                value={Number.isNaN(vistoria.km) ? "" : vistoria.km}
+                onChange={(value) =>
+                  setVistoria({
+                    ...vistoria,
+                    km: value === "" ? NaN : Number(value)
+                  })
+                }
+              />
 
-                {mensagem && (
-                    <Alert type="success" message={mensagem} />
-                )}
+              <Select
+                label="Combustível"
+                name="nivelCombustivel"
+                value={vistoria.nivelCombustivel}
+                options={niveisCombustivel}
+                onChange={(value) => {
+                  const nivel = niveisCombustivel.find(
+                    (item) => item.value === value
+                  );
 
-                {carregando ? (
-                    <p>Carregando...</p>
-                ) : (
-                    <form onSubmit={simular}>
+                  if (nivel) {
+                    setVistoria({
+                      ...vistoria,
+                      nivelCombustivel: nivel.value
+                    });
+                  }
+                }}
+              />
 
-                        <Select
-                            label="Cliente"
-                            name="clienteId"
-                            value={locacao.clienteId}
-                            options={clientes.map((cliente) => ({
-                                value: cliente.id ?? "",
-                                label: cliente.nome
-                            }))}
-                            onChange={(value) =>
-                                setLocacao({
-                                    ...locacao,
-                                    clienteId: value
-                                })
-                            }
-                        />
-
-                        <Select
-                            label="Veículo"
-                            name="veiculoId"
-                            value={locacao.veiculoId}
-                            options={veiculos
-                                .filter((veiculo) =>
-                                    veiculo.id &&
-                                    !indisponiveis.includes(veiculo.id)
-                                )
-                                .map((veiculo) => ({
-                                    value: veiculo.id ?? "",
-                                    label: `${veiculo.placa} - ${buscarNomeModelo(veiculo.modeloId)}`
-                                }))}
-                            onChange={(value) =>
-                                setLocacao({
-                                    ...locacao,
-                                    veiculoId: value
-                                })
-                            }
-                        />
-
-                        <div className="row">
-
-                            <div className="col-md-6">
-                                <Input
-                                    label="Data e hora da retirada"
-                                    name="dataRetirada"
-                                    type="datetime-local"
-                                    value={locacao.dataRetirada}
-                                    onChange={(value) =>
-                                        setLocacao({
-                                            ...locacao,
-                                            dataRetirada: value
-                                        })
-                                    }
-                                />
-                            </div>
-
-                            <div className="col-md-6">
-                                <Input
-                                    label="Devolução prevista"
-                                    name="dataDevolucaoPrevista"
-                                    type="datetime-local"
-                                    value={locacao.dataDevolucaoPrevista}
-                                    onChange={(value) =>
-                                        setLocacao({
-                                            ...locacao,
-                                            dataDevolucaoPrevista: value
-                                        })
-                                    }
-                                />
-                            </div>
-
-                        </div>
-
-                        <Card title="Resumo da locação">
-
-                            <p>
-                                Categoria: {categoriaSelecionada?.nome ?? "-"}
-                            </p>
-
-                            <p>
-                                Valor da diária: {formatarValor(valorDiaria)}
-                            </p>
-
-                            <p>Quantidade de diárias: {diarias}</p>
-
-                            <h4 className="text-success">
-                                Valor previsto: {formatarValor(valorTotal)}
-                            </h4>
-
-                        </Card>
-
-                        <div className="d-flex gap-2">
-
-                            <Button
-                                label="Simular locação"
-                                type="submit"
-                                variant="success"
-                                disabled={validando}
-                            />
-
-                            <Button
-                                label="Cancelar"
-                                variant="secondary"
-                                onClick={() => navigate("/locacoes")}
-                            />
-
-                        </div>
-
-                    </form>
-                )}
+              <TextArea
+                label="Observações"
+                name="observacoes"
+                value={vistoria.observacoes}
+                onChange={(value) =>
+                  setVistoria({
+                    ...vistoria,
+                    observacoes: value
+                  })
+                }
+              />
 
             </Card>
 
-        </main>
-    );
+            <Card title="Resumo da locação">
+              <p>Categoria: {categoria?.nome ?? "-"}</p>
+              <p>Diária: R$ {diaria.toFixed(2)}</p>
+              <p>Quantidade de diárias: {diarias}</p>
+
+              <h4 className="text-success">
+                Total: R$ {total.toFixed(2)}
+              </h4>
+            </Card>
+
+            <div className="d-flex gap-2">
+              <Button
+                label={salvando ? "Registrando..." : "Registrar locação"}
+                type="submit"
+                variant="success"
+                disabled={salvando}
+              />
+
+              <Button
+                label="Cancelar"
+                variant="secondary"
+                onClick={() => navigate("/locacoes")}
+              />
+            </div>
+
+          </form>
+        )}
+
+      </Card>
+    </main>
+  );
 }

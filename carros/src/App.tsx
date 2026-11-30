@@ -1,3 +1,4 @@
+import { DevolucaoForm } from "./pages/locacoes/DevolucaoForm";
 
 import {
   BrowserRouter,
@@ -153,6 +154,7 @@ function App() {
           path="/locacoes/novo"
           element={<LocacaoForm />}
         />
+        <Route path="/locacoes/devolucao/:id" element={<DevolucaoForm />} />
       </Routes>
 
     </BrowserRouter>

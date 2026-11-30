@@ -28,35 +28,26 @@ export const locacaoInicial: Locacao = {
 };
 
 export function calcularDiarias(
-  dataRetirada: string,
-  dataDevolucao: string
+  retirada: string,
+  devolucao: string
 ): number {
-  const inicio = new Date(dataRetirada).getTime();
-  const fim = new Date(dataDevolucao).getTime();
+  const diferenca =
+    new Date(devolucao).getTime() -
+    new Date(retirada).getTime();
 
-  if (
-    !Number.isFinite(inicio) ||
-    !Number.isFinite(fim) ||
-    fim <= inicio
-  ) {
+  if (!Number.isFinite(diferenca) || diferenca <= 0) {
     return 0;
   }
 
-  const diferenca = fim - inicio;
-  const milissegundosPorDia = 24 * 60 * 60 * 1000;
-
-  return Math.ceil(diferenca / milissegundosPorDia);
+  return Math.ceil(diferenca / 86400000);
 }
 
 export function calcularValorLocacao(
-  dataRetirada: string,
-  dataDevolucao: string,
-  valorDiaria: number
+  retirada: string,
+  devolucao: string,
+  diaria: number
 ): number {
-  const diarias = calcularDiarias(
-    dataRetirada,
-    dataDevolucao
-  );
-
-  return Math.round(diarias * valorDiaria * 100) / 100;
+  return Math.round(
+    calcularDiarias(retirada, devolucao) * diaria * 100
+  ) / 100;
 }

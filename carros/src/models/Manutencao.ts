@@ -1,4 +1,8 @@
 
+export type StatusManutencao =
+  | "EM_ANDAMENTO"
+  | "CONCLUIDA";
+
 export interface Manutencao {
   id?: string;
   data: string;
@@ -15,6 +19,3 @@ export const manutencaoInicial: Manutencao = {
   veiculoId: "",
   status: "CONCLUIDA"
 };
-export type StatusManutencao =
-  | "EM_ANDAMENTO"
-  | "CONCLUIDA";
