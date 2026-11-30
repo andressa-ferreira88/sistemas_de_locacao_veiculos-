@@ -4,6 +4,8 @@ import {
   Routes,
   Route
 } from "react-router-dom";
+import { LocacaoList } from "./pages/locacoes/LocacaoList";
+import { LocacaoForm } from "./pages/locacoes/LocacaoForm";
 
 import { ManutencaoHistorico } from "./pages/manutencoes/ManutencaoHistorico";
 import { ManutencaoList } from "./pages/manutencoes/ManutencaoList";
@@ -40,7 +42,8 @@ function App() {
           { label: "Modelos", path: "/modelos" },
           { label: "Veículos", path: "/veiculos" },
           { label: "Clientes", path: "/clientes" },
-          { label: "Manutenções", path: "/manutencoes" }
+          { label: "Manutenções", path: "/manutencoes" },
+          { label: "Locações", path: "/locacoes" }
         ]}
       />
 
@@ -140,6 +143,15 @@ function App() {
         <Route
           path="/veiculos/:veiculoId/manutencoes"
           element={<ManutencaoHistorico />}
+        />
+        <Route
+          path="/locacoes"
+          element={<LocacaoList />}
+        />
+
+        <Route
+          path="/locacoes/novo"
+          element={<LocacaoForm />}
         />
       </Routes>
 
