@@ -230,6 +230,14 @@
       "valor": 350,
       "veiculoId": "5",
       "status": "CONCLUIDA"
+    },
+    {
+      "data": "2026-11-23",
+      "descricao": "troca de oleo",
+      "valor": 250,
+      "veiculoId": "1",
+      "status": "EM_ANDAMENTO",
+      "id": "4v_4XK1YtWs"
     }
   ],
   "locacoes": [
@@ -302,5 +310,6 @@
     }
   ],
   "pagamentos": [],
-  "notasFiscais": []
+  "notasFiscais": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

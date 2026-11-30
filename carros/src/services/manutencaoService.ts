@@ -84,7 +84,9 @@ export const manutencaoService = {
         const resposta = await api.get<Manutencao[]>(
             "/manutencoes",
             {
-                params: { veiculoId }
+                params: {
+                    _where: JSON.stringify({ veiculoId: { eq: veiculoId } })
+                }
             }
         );
 

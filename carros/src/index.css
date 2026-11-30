@@ -1,0 +1,36 @@
+.suzuka-navbar {
+  background-color: #000;
+  border-bottom: 3px solid #ed0014;
+}
+
+.suzuka-brand {
+  display: block;
+  width: 240px;
+  height: 104px;
+  padding-block: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.suzuka-brand-logo {
+  width: 420px;
+  max-width: none;
+  height: 140px;
+  display: block;
+  transform: translate(-90px, -18px);
+}
+
+.suzuka-banner {
+  background-color: #000;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.suzuka-banner img {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: 0 auto;
+}

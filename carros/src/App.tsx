@@ -35,7 +35,7 @@ function App() {
     <BrowserRouter>
 
       <Navbar
-        title="Locadora de Veículos"
+        title="Suzuka Veículos"
         items={[
           { label: "Início", path: "/" },
           { label: "Marcas", path: "/marcas" },

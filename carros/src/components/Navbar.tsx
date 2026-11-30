@@ -16,10 +16,14 @@ export function Navbar({
   items
 }: NavbarProps) {
   return (
-    <nav className="navbar navbar-dark bg-dark">
+    <nav className="navbar navbar-dark suzuka-navbar">
       <div className="container">
-        <Link className="navbar-brand" to="/">
-          {title}
+        <Link className="navbar-brand suzuka-brand" to="/" aria-label={`${title} — Início`}>
+          <img
+            className="suzuka-brand-logo"
+            src="/Logo Automotivo Suzuka Veículos.png"
+            alt={title}
+          />
         </Link>
 
         <ul className="navbar-nav flex-row flex-wrap gap-3">

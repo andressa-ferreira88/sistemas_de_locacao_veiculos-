@@ -4,10 +4,16 @@ import { Card } from "../components/Card";
 export function Home() {
   return (
     <main className="container py-5">
-      <h1>Sistema de Locação de Veículos</h1>
+      <div className="suzuka-banner mb-4">
+        <img
+          src="/Logo Automotivo Suzuka Veículos.png"
+          alt="Logo Suzuka Veículos"
+        />
+      </div>
+      <h1>Suzuka Veículos</h1>
 
       <p className="text-secondary">
-        Bem-vindo ao sistema de gerenciamento da locadora.
+        Bem-vindo ao sistema de gerenciamento da Suzuka Veículos.
       </p>
 
       <hr />
