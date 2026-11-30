@@ -1,16 +1,23 @@
-
 {
   "marcas": [
     {
       "id": "1",
       "nome": "Volkswagen"
+    },
+    {
+      "nome": "fiat",
+      "id": "NRAl7peoa_0"
+    },
+    {
+      "nome": "uno",
+      "id": "T9h6ChjEV5w"
     }
   ],
   "categorias": [
     {
       "id": "1",
       "nome": "Econômico",
-      "valorLocacao": 120.0
+      "valorLocacao": 120
     }
   ],
   "modelos": [
@@ -39,5 +46,6 @@
   "contratos": [],
   "vistorias": [],
   "pagamentos": [],
-  "notasFiscais": []
+  "notasFiscais": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }
