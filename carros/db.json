@@ -5,12 +5,20 @@
       "nome": "Volkswagen"
     },
     {
-      "nome": "fiat",
-      "id": "NRAl7peoa_0"
+      "id": "2",
+      "nome": "Toyota"
     },
     {
-      "nome": "uno",
-      "id": "T9h6ChjEV5w"
+      "id": "3",
+      "nome": "Fiat"
+    },
+    {
+      "id": "4",
+      "nome": "Hyundai"
+    },
+    {
+      "id": "5",
+      "nome": "Chevrolet"
     }
   ],
   "categorias": [
@@ -20,156 +28,279 @@
       "valorLocacao": 120
     },
     {
-      "nome": "caminhonete",
-      "valorLocacao": 50000000000,
-      "id": "dEtZHxJmzSo"
+      "id": "2",
+      "nome": "Intermediário",
+      "valorLocacao": 180
+    },
+    {
+      "id": "3",
+      "nome": "SUV",
+      "valorLocacao": 250
     }
   ],
   "modelos": [
     {
-      "nome": "Toyota Corolla",
-      "ano": 2026,
+      "id": "1",
+      "nome": "Gol",
+      "ano": 2024,
       "marcaId": "1",
-      "categoriaId": "dEtZHxJmzSo",
-      "id": "SNX8Ae0WjPU"
+      "categoriaId": "1"
+    },
+    {
+      "id": "2",
+      "nome": "Corolla",
+      "ano": 2025,
+      "marcaId": "2",
+      "categoriaId": "2"
+    },
+    {
+      "id": "3",
+      "nome": "Pulse",
+      "ano": 2025,
+      "marcaId": "3",
+      "categoriaId": "3"
+    },
+    {
+      "id": "4",
+      "nome": "HB20",
+      "ano": 2025,
+      "marcaId": "4",
+      "categoriaId": "1"
+    },
+    {
+      "id": "5",
+      "nome": "Onix",
+      "ano": 2025,
+      "marcaId": "5",
+      "categoriaId": "1"
+    },
+    {
+      "id": "6",
+      "nome": "T-Cross",
+      "ano": 2025,
+      "marcaId": "1",
+      "categoriaId": "3"
     }
   ],
   "veiculos": [
     {
-      "chassi": "99999",
-      "placa": "88888888888888",
-      "anoFabricacao": 2026,
-      "cor": "rosa claro",
-      "kmRodado": 78,
-      "modeloId": "SNX8Ae0WjPU",
-      "id": "TWfwsxcpR08"
+      "id": "1",
+      "placa": "ABC1D23",
+      "chassi": "9BWZZZ377VT004251",
+      "anoFabricacao": 2024,
+      "cor": "Prata",
+      "kmRodado": 15000,
+      "modeloId": "1"
     },
     {
-      "chassi": "99999888888888888",
-      "placa": "RBN3H56",
-      "anoFabricacao": 2026,
-      "cor": "bebe",
-      "kmRodado": 8,
-      "modeloId": "SNX8Ae0WjPU",
-      "id": "oXTamcMvedE"
-    }
-  ],
-  "manutencoes": [
+      "id": "2",
+      "placa": "DEF2G34",
+      "chassi": "9BRTEST00S0000001",
+      "anoFabricacao": 2025,
+      "cor": "Branco",
+      "kmRodado": 8350,
+      "modeloId": "2"
+    },
     {
-      "data": "0082-02-10",
-      "descricao": "troca de 0leo",
-      "valor": 8520,
-      "veiculoId": "TWfwsxcpR08",
-      "id": "eT_n_py4-Mk"
+      "id": "3",
+      "placa": "HIJ3K45",
+      "chassi": "9BDTEST00S0000002",
+      "anoFabricacao": 2025,
+      "cor": "Preto",
+      "kmRodado": 5000,
+      "modeloId": "3"
+    },
+    {
+      "id": "4",
+      "placa": "KLM4N56",
+      "chassi": "9BHTEST00S0000003",
+      "anoFabricacao": 2025,
+      "cor": "Azul",
+      "kmRodado": 12000,
+      "modeloId": "4"
+    },
+    {
+      "id": "5",
+      "placa": "PQR5S67",
+      "chassi": "9BGTEST00S0000004",
+      "anoFabricacao": 2025,
+      "cor": "Cinza",
+      "kmRodado": 22000,
+      "modeloId": "5"
+    },
+    {
+      "id": "6",
+      "placa": "TUV6W78",
+      "chassi": "9BWTEST00S0000005",
+      "anoFabricacao": 2025,
+      "cor": "Branco",
+      "kmRodado": 9000,
+      "modeloId": "6"
     }
   ],
   "clientes": [
     {
-      "nome": "Andressa Ferreira",
-      "cpf": "083.442.151-88",
-      "cnh": "66658965413",
-      "validadeCnh": "2005-02-10",
-      "telefone": "66999942685",
-      "email": "andressaferreiradasilva740@gmail.com",
-      "endereco": "Rua sao luis",
-      "id": "mMsGPOcPL1E"
-    },
-    {
-      "nome": "oão Silva",
+      "id": "1",
+      "nome": "João Silva",
       "cpf": "00000000001",
-      "cnh": "00000000001",
-      "validadeCnh": "2020-02-10",
-      "telefone": "66999942685",
-      "email": "andressaferreiradasilva740@gmail.com",
-      "endereco": "Rua sao luis",
-      "id": "TPKOZBM9xyQ"
+      "cnh": "00000000101",
+      "validadeCnh": "2029-12-10",
+      "telefone": "(62) 90000-0001",
+      "email": "joao@example.com",
+      "endereco": "Rua Exemplo 1, 100, Goiânia - GO"
     },
     {
-      "nome": "Felipinho da bl",
-      "cpf": "04863147155",
-      "cnh": "22222541932",
-      "validadeCnh": "2029-05-23",
-      "telefone": "66996792675",
-      "email": "mrsk@gmail.com",
-      "endereco": "gdxfgdhdfghdf",
-      "id": "M76MqFq3nfI"
+      "id": "2",
+      "nome": "Maria Oliveira",
+      "cpf": "00000000002",
+      "cnh": "00000000102",
+      "validadeCnh": "2030-05-20",
+      "telefone": "(62) 90000-0002",
+      "email": "maria@example.com",
+      "endereco": "Rua Exemplo 2, 200, Goiânia - GO"
+    },
+    {
+      "id": "3",
+      "nome": "Pedro Santos",
+      "cpf": "00000000003",
+      "cnh": "00000000103",
+      "validadeCnh": "2025-03-15",
+      "telefone": "(62) 90000-0003",
+      "email": "pedro@example.com",
+      "endereco": "Rua Exemplo 3, 300, Goiânia - GO"
+    },
+    {
+      "id": "4",
+      "nome": "Ana Costa",
+      "cpf": "00000000004",
+      "cnh": "00000000104",
+      "validadeCnh": "2031-08-15",
+      "telefone": "(62) 90000-0004",
+      "email": "ana@example.com",
+      "endereco": "Rua Exemplo 4, 400, Goiânia - GO"
+    },
+    {
+      "id": "5",
+      "nome": "Lucas Almeida",
+      "cpf": "00000000005",
+      "cnh": "00000000105",
+      "validadeCnh": "2029-10-20",
+      "telefone": "(62) 90000-0005",
+      "email": "lucas@example.com",
+      "endereco": "Rua Exemplo 5, 500, Goiânia - GO"
+    }
+  ],
+  "manutencoes": [
+    {
+      "id": "1",
+      "data": "2026-11-20",
+      "descricao": "Troca de óleo",
+      "valor": 250,
+      "veiculoId": "1",
+      "status": "CONCLUIDA"
+    },
+    {
+      "id": "2",
+      "data": "2026-11-25",
+      "descricao": "Revisão dos freios",
+      "valor": 450,
+      "veiculoId": "1",
+      "status": "CONCLUIDA"
+    },
+    {
+      "id": "3",
+      "data": "2026-11-15",
+      "descricao": "Alinhamento e balanceamento",
+      "valor": 180,
+      "veiculoId": "2",
+      "status": "CONCLUIDA"
+    },
+    {
+      "id": "4",
+      "data": "2026-11-28",
+      "descricao": "Substituição de pneus",
+      "valor": 1200,
+      "veiculoId": "3",
+      "status": "EM_ANDAMENTO"
+    },
+    {
+      "id": "5",
+      "data": "2026-11-18",
+      "descricao": "Revisão preventiva",
+      "valor": 350,
+      "veiculoId": "5",
+      "status": "CONCLUIDA"
     }
   ],
   "locacoes": [
     {
-      "clienteId": "M76MqFq3nfI",
-      "veiculoId": "TWfwsxcpR08",
-      "dataRetirada": "2026-12-01T00:04",
-      "dataDevolucaoPrevista": "2026-12-12T04:59",
-      "kmRetirada": 78,
-      "status": "FINALIZADA",
-      "valorTotal": 150000000000,
-      "id": "bpmCg8ME9-8",
-      "dataDevolucaoReal": "2026-12-03T01:11",
-      "kmDevolucao": 78
+      "id": "1",
+      "clienteId": "1",
+      "veiculoId": "1",
+      "dataRetirada": "2026-11-29T08:00",
+      "dataDevolucaoPrevista": "2026-12-02T08:00",
+      "kmRetirada": 15000,
+      "valorTotal": 360,
+      "status": "ABERTA"
     },
     {
-      "clienteId": "M76MqFq3nfI",
-      "veiculoId": "oXTamcMvedE",
-      "dataRetirada": "2026-12-01T05:10",
-      "dataDevolucaoPrevista": "2026-12-09T05:08",
-      "kmRetirada": 8,
-      "status": "FINALIZADA",
-      "valorTotal": 57950000000000,
-      "id": "MjrYTdeXMrs",
-      "dataDevolucaoReal": "2030-02-02T02:11",
-      "kmDevolucao": 8
-    },
-    {
-      "clienteId": "M76MqFq3nfI",
-      "veiculoId": "TWfwsxcpR08",
-      "dataRetirada": "2027-04-29T03:10",
-      "dataDevolucaoPrevista": "2028-07-29T06:14",
-      "kmRetirada": 78,
-      "status": "ABERTA",
-      "valorTotal": 22900000000000,
-      "id": "h50wsgjbIVA"
+      "id": "2",
+      "clienteId": "2",
+      "veiculoId": "2",
+      "dataRetirada": "2026-11-21T09:00",
+      "dataDevolucaoPrevista": "2026-11-24T09:00",
+      "dataDevolucaoReal": "2026-11-25T09:00",
+      "kmRetirada": 8000,
+      "kmDevolucao": 8350,
+      "valorTotal": 720,
+      "status": "FINALIZADA"
     }
   ],
   "contratos": [
     {
-      "numero": "CT-h50wsgjbIVA",
-      "dataEmissao": "2026-11-30",
-      "termos": "O cliente deverá devolver o veículo conforme as condições da locação.",
-      "locacaoId": "h50wsgjbIVA",
-      "id": "PjaD0YNF0bU"
+      "id": "1",
+      "numero": "CT-DEMO-0001",
+      "dataEmissao": "2026-11-29",
+      "termos": "O cliente deverá devolver o veículo conforme as condições da locação e da vistoria de retirada.",
+      "locacaoId": "1"
+    },
+    {
+      "id": "2",
+      "numero": "CT-DEMO-0002",
+      "dataEmissao": "2026-11-21",
+      "termos": "O cliente deverá devolver o veículo conforme as condições da locação e da vistoria de retirada.",
+      "locacaoId": "2"
     }
   ],
   "vistorias": [
     {
-      "tipo": "DEVOLUCAO",
-      "data": "2026-12-03T01:11",
-      "km": 78,
-      "nivelCombustivel": "CHEIO",
-      "observacoes": "",
-      "locacaoId": "bpmCg8ME9-8",
-      "id": "X3-T9OGVAKg"
-    },
-    {
+      "id": "1",
       "tipo": "RETIRADA",
-      "data": "2027-04-29T03:10",
-      "km": 78,
+      "data": "2026-11-29T08:00",
+      "km": 15000,
       "nivelCombustivel": "CHEIO",
-      "observacoes": "",
-      "locacaoId": "h50wsgjbIVA",
-      "id": "CDXRZMsQN_Y"
+      "observacoes": "Veículo limpo, sem avarias aparentes.",
+      "locacaoId": "1"
     },
     {
-      "tipo": "DEVOLUCAO",
-      "data": "2030-02-02T02:11",
-      "km": 8,
+      "id": "2",
+      "tipo": "RETIRADA",
+      "data": "2026-11-21T09:00",
+      "km": 8000,
       "nivelCombustivel": "CHEIO",
-      "observacoes": "",
-      "locacaoId": "MjrYTdeXMrs",
-      "id": "pGmnGIhrpJs"
+      "observacoes": "Pneus e lataria em boas condições.",
+      "locacaoId": "2"
+    },
+    {
+      "id": "3",
+      "tipo": "DEVOLUCAO",
+      "data": "2026-11-25T09:00",
+      "km": 8350,
+      "nivelCombustivel": "CHEIO",
+      "observacoes": "Veículo devolvido sem avarias.",
+      "locacaoId": "2"
     }
   ],
   "pagamentos": [],
-  "notasFiscais": [],
-  "$schema": "./node_modules/json-server/schema.json"
+  "notasFiscais": []
 }
