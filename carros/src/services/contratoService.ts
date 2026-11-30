@@ -12,7 +12,7 @@ export const contratoService = {
     locacaoId: string
   ): Promise<Contrato | undefined> => {
     const resposta = await api.get<Contrato[]>("/contratos", {
-      params: { locacaoId }
+      params: { _where: JSON.stringify({ locacaoId: { eq: locacaoId } }) }
     });
 
     return resposta.data[0];

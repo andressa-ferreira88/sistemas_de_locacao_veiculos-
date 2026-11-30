@@ -1,3 +1,14 @@
+import type { Cliente } from "../../models/Cliente";
+import type { Veiculo } from "../../models/Veiculo";
+import type { Contrato } from "../../models/Contrato";
+import type { Vistoria } from "../../models/Vistoria";
+import type { Modelo } from "../../models/Modelo";
+
+import { clienteService } from "../../services/clienteService";
+import { veiculoService } from "../../services/veiculoService";
+import { contratoService } from "../../services/contratoService";
+import { vistoriaService } from "../../services/vistoriaService";
+import { modeloService } from "../../services/modeloService";
 
 import { useEffect, useState } from "react";
 import type { SubmitEvent } from "react";
@@ -33,6 +44,12 @@ export function LocacaoDetalhe() {
   const [locacao, setLocacao] =
     useState<Locacao | null>(null);
 
+  const [cliente, setCliente] = useState<Cliente | null>(null);
+  const [veiculo, setVeiculo] = useState<Veiculo | null>(null);
+  const [modelo, setModelo] = useState<Modelo | null>(null);
+  const [contrato, setContrato] = useState<Contrato | undefined>(undefined);
+  const [vistorias, setVistorias] = useState<Vistoria[]>([]);
+
   const [pagamentos, setPagamentos] =
     useState<Pagamento[]>([]);
 
@@ -50,22 +67,62 @@ export function LocacaoDetalhe() {
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    if (!id) return;
+    let ativo = true;
 
-    Promise.all([
-      locacaoService.buscarPorId(id),
-      pagamentoService.listarPorLocacao(id),
-      notaFiscalService.buscarPorLocacao(id)
-    ])
-      .then(([l, p, n]) => {
+    async function carregarDados() {
+      try {
+        if (!id) {
+          throw new Error("Loca??o n?o identificada.");
+        }
+
+        const [l, p, n, c, v] = await Promise.all([
+          locacaoService.buscarPorId(id),
+          pagamentoService.listarPorLocacao(id),
+          notaFiscalService.buscarPorLocacao(id),
+          contratoService.buscarPorLocacao(id),
+          vistoriaService.listarPorLocacao(id)
+        ]);
+
+        const [dadosCliente, dadosVeiculo] =
+          await Promise.all([
+            clienteService.buscarPorId(l.clienteId),
+            veiculoService.buscarPorId(l.veiculoId)
+          ]);
+
+        const dadosModelo = await modeloService.buscarPorId(
+          dadosVeiculo.modeloId
+        );
+
+        if (!ativo) return;
+
         setLocacao(l);
         setPagamentos(p);
         setNotaFiscal(n);
-      })
-      .catch(() => {
-        setErro("Erro ao carregar os dados.");
-      })
-      .finally(() => setCarregando(false));
+        setContrato(c);
+        setVistorias(v);
+
+        setCliente(dadosCliente);
+        setVeiculo(dadosVeiculo);
+        setModelo(dadosModelo);
+
+      } catch (error) {
+        if (!ativo) return;
+
+        setErro(
+          error instanceof Error
+            ? error.message
+            : "Erro ao carregar os detalhes da loca??o."
+        );
+      } finally {
+        if (ativo) setCarregando(false);
+      }
+    }
+
+    void carregarDados();
+
+    return () => {
+      ativo = false;
+    };
 
   }, [id]);
 
@@ -83,6 +140,20 @@ export function LocacaoDetalhe() {
   const saldo = Math.round(
     ((locacao?.valorTotal ?? 0) - totalPago) * 100
   ) / 100;
+
+  function formatarData(data?: string): string {
+    if (!data) return "-";
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(data)) {
+      return data.split("-").reverse().join("/");
+    }
+
+    const valor = new Date(data);
+
+    return Number.isFinite(valor.getTime())
+      ? valor.toLocaleString("pt-BR")
+      : "-";
+  }
 
   async function salvarPagamento(
     event: SubmitEvent<HTMLFormElement>
@@ -203,6 +274,100 @@ export function LocacaoDetalhe() {
         <p>Carregando...</p>
       ) : locacao ? (
         <>
+
+          <Card title="Dados do cliente">
+            <p><strong>Nome:</strong> {cliente?.nome ?? "-"}</p>
+            <p><strong>CPF:</strong> {cliente?.cpf ?? "-"}</p>
+            <p><strong>CNH:</strong> {cliente?.cnh ?? "-"}</p>
+            <p>
+              <strong>Validade da CNH:</strong>{" "}
+              {formatarData(cliente?.validadeCnh)}
+            </p>
+            <p><strong>Telefone:</strong> {cliente?.telefone ?? "-"}</p>
+            <p><strong>E-mail:</strong> {cliente?.email ?? "-"}</p>
+            <p><strong>Endereço:</strong> {cliente?.endereco ?? "-"}</p>
+          </Card>
+
+          <Card title="Dados do veículo">
+            <div className="row">
+              <div className="col-md-6">
+                <p><strong>Modelo:</strong> {modelo?.nome ?? "-"}</p>
+                <p><strong>Placa:</strong> {veiculo?.placa ?? "-"}</p>
+                <p><strong>Chassi:</strong> {veiculo?.chassi ?? "-"}</p>
+              </div>
+              <div className="col-md-6">
+                <p><strong>Cor:</strong> {veiculo?.cor ?? "-"}</p>
+                <p>
+                  <strong>Ano de fabricação:</strong>{" "}
+                  {veiculo?.anoFabricacao ?? "-"}
+                </p>
+                <p>
+                  <strong>Quilometragem atual:</strong>{" "}
+                  {veiculo?.kmRodado ?? "-"} km
+                </p>
+              </div>
+            </div>
+          </Card>
+
+          <Card title="Período da locação">
+            <p>
+              <strong>Retirada:</strong>{" "}
+              {formatarData(locacao.dataRetirada)}
+            </p>
+            <p>
+              <strong>Devolução prevista:</strong>{" "}
+              {formatarData(locacao.dataDevolucaoPrevista)}
+            </p>
+            <p>
+              <strong>Devolução real:</strong>{" "}
+              {formatarData(locacao.dataDevolucaoReal)}
+            </p>
+            <p><strong>KM de retirada:</strong> {locacao.kmRetirada}</p>
+            <p><strong>KM de devolução:</strong> {locacao.kmDevolucao ?? "-"}</p>
+          </Card>
+
+          <Card title="Contrato">
+            {contrato ? (
+              <>
+                <p><strong>Número:</strong> {contrato.numero}</p>
+                <p>
+                  <strong>Data de emissão:</strong>{" "}
+                  {formatarData(contrato.dataEmissao)}
+                </p>
+                <p><strong>Termos:</strong> {contrato.termos}</p>
+              </>
+            ) : (
+              <p>Nenhum contrato encontrado.</p>
+            )}
+          </Card>
+
+          <Card title="Vistorias">
+            <Table<Vistoria>
+              columns={[
+                {
+                  header: "Tipo",
+                  render: (item) => item.tipo === "RETIRADA" ? "Retirada" : "Devolução"
+                },
+                {
+                  header: "Data",
+                  render: (item) => formatarData(item.data)
+                },
+                {
+                  header: "Quilometragem",
+                  render: (item) => `${item.km.toLocaleString("pt-BR")} km`
+                },
+                {
+                  header: "Combustível",
+                  render: (item) => item.nivelCombustivel.replace(/_/g, " ")
+                },
+                {
+                  header: "Observações",
+                  render: (item) => item.observacoes || "-"
+                }
+              ]}
+              data={vistorias}
+            />
+          </Card>
 
           <Card title="Resumo da locação">
 
@@ -384,9 +549,7 @@ export function LocacaoDetalhe() {
 
                 <p>
                   <strong>Emissão: </strong>
-                  {new Date(
-                    notaFiscal.dataEmissao
-                  ).toLocaleDateString("pt-BR")}
+                  {formatarData(notaFiscal.dataEmissao)}
                 </p>
 
                 <p>

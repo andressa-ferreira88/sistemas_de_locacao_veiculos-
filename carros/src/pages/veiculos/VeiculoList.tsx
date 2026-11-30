@@ -14,6 +14,7 @@ import type { Marca } from "../../models/Marca";
 import { veiculoService } from "../../services/veiculoService";
 import { modeloService } from "../../services/modeloService";
 import { marcaService } from "../../services/marcaService";
+import { locacaoService } from "../../services/locacaoService";
 
 export function VeiculoList() {
   const navigate = useNavigate();
@@ -21,6 +22,8 @@ export function VeiculoList() {
   const [veiculos, setVeiculos] = useState<Veiculo[]>([]);
   const [modelos, setModelos] = useState<Modelo[]>([]);
   const [marcas, setMarcas] = useState<Marca[]>([]);
+  const [disponibilidade, setDisponibilidade] =
+    useState<Record<string, string>>({});
 
   const [selecionado, setSelecionado] =
     useState<Veiculo | null>(null);
@@ -34,12 +37,14 @@ export function VeiculoList() {
     Promise.all([
       veiculoService.listar(),
       modeloService.listar(),
-      marcaService.listar()
+      marcaService.listar(),
+      locacaoService.consultarDisponibilidade()
     ])
-      .then(([listaVeiculos, listaModelos, listaMarcas]) => {
+      .then(([listaVeiculos, listaModelos, listaMarcas, status]) => {
         setVeiculos(listaVeiculos);
         setModelos(listaModelos);
         setMarcas(listaMarcas);
+        setDisponibilidade(status);
       })
       .catch(() => {
         setErro("Erro ao carregar os veículos.");
@@ -147,6 +152,42 @@ export function VeiculoList() {
               header: "Quilometragem",
               render: (veiculo) =>
                 `${veiculo.kmRodado.toLocaleString("pt-BR")} km`
+            },
+            {
+              header: "Disponibilidade",
+              render: (veiculo) => {
+                const status = disponibilidade[veiculo.id ?? ""];
+
+                if (status === "LOCADO") {
+                  return (
+                    <span className="badge bg-primary">
+                      Locado
+                    </span>
+                  );
+                }
+
+                if (status === "MANUTENCAO") {
+                  return (
+                    <span className="badge bg-warning text-dark">
+                      Em manutenção
+                    </span>
+                  );
+                }
+
+                if (status === "DISPONIVEL") {
+                  return (
+                    <span className="badge bg-success">
+                      Disponível
+                    </span>
+                  );
+                }
+
+                return (
+                  <span className="badge bg-secondary">
+                    Não identificado
+                  </span>
+                );
+              }
             },
             {
               header: "Histórico",

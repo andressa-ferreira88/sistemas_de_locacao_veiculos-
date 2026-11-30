@@ -40,6 +40,48 @@ async function removerRegistro(
   }
 }
 
+type StatusVeiculo =
+  | "DISPONIVEL"
+  | "LOCADO"
+  | "MANUTENCAO";
+
+async function consultarDisponibilidade(): Promise<
+  Record<string, StatusVeiculo>
+> {
+  const [veiculos, locacoes, manutencoes] =
+    await Promise.all([
+      veiculoService.listar(),
+      crud.listar(),
+      manutencaoService.listar()
+    ]);
+
+  const resultado: Record<string, StatusVeiculo> = {};
+
+  for (const veiculo of veiculos) {
+    if (!veiculo.id) continue;
+
+    const locado = locacoes.some(
+      (item) =>
+        item.veiculoId === veiculo.id &&
+        item.status === "ABERTA"
+    );
+
+    const emManutencao = manutencoes.some(
+      (item) =>
+        item.veiculoId === veiculo.id &&
+        item.status === "EM_ANDAMENTO"
+    );
+
+    resultado[veiculo.id] = locado
+      ? "LOCADO"
+      : emManutencao
+        ? "MANUTENCAO"
+        : "DISPONIVEL";
+  }
+
+  return resultado;
+}
+
 async function listarDisponiveis(): Promise<Veiculo[]> {
   const [veiculos, locacoes, manutencoes] = await Promise.all([
     veiculoService.listar(),
@@ -150,6 +192,8 @@ export const locacaoService = {
   ...crud,
 
   listarDisponiveis,
+
+  consultarDisponibilidade,
 
   listarAbertas: async (): Promise<Locacao[]> => {
     const locacoes = await crud.listar();
