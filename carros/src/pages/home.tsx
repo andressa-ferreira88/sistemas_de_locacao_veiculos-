@@ -1,19 +1,35 @@
 
 import { useState } from "react";
-import { Button } from "../components/Button";
-import { Input } from "../components/Input";
-import { Select } from "../components/Select";
-import { TextArea } from "../components/TextArea";
+import { Table } from "../components/Table";
+import { Modal } from "../components/Modal";
+import { Alert } from "../components/Alert";
+
+interface MarcaTeste {
+  id: string;
+  nome: string;
+}
 
 export function Home() {
-  const [nome, setNome] = useState("");
-  const [marca, setMarca] = useState("");
-  const [observacoes, setObservacoes] = useState("");
+  const [marcas, setMarcas] = useState<MarcaTeste[]>([
+    { id: "1", nome: "Volkswagen" },
+    { id: "2", nome: "Fiat" },
+    { id: "3", nome: "Toyota" }
+  ]);
 
-  function limparFormulario() {
-    setNome("");
-    setMarca("");
-    setObservacoes("");
+  const [selecionada, setSelecionada] =
+    useState<MarcaTeste | null>(null);
+
+  const [mensagem, setMensagem] = useState("");
+
+  function confirmarExclusao() {
+    if (selecionada) {
+      setMarcas((lista) =>
+        lista.filter((marca) => marca.id !== selecionada.id)
+      );
+
+      setMensagem("Registro excluído com sucesso!");
+      setSelecionada(null);
+    }
   }
 
   return (
@@ -21,53 +37,41 @@ export function Home() {
       <h1>Sistema de Locação de Veículos</h1>
 
       <p className="text-secondary">
-        Teste dos componentes reutilizáveis
+        Teste dos componentes de listagem
       </p>
 
       <hr />
 
-      <div className="col-md-6">
-        <Input
-          label="Nome"
-          name="nome"
-          value={nome}
-          onChange={setNome}
-          placeholder="Digite o nome"
-        />
+      {mensagem && (
+        <Alert type="success" message={mensagem} />
+      )}
 
-        <Select
-          label="Marca"
-          name="marca"
-          value={marca}
-          onChange={setMarca}
-          options={[
-            { value: "1", label: "Volkswagen" },
-            { value: "2", label: "Fiat" },
-            { value: "3", label: "Toyota" }
-          ]}
-        />
+      <Table
+        columns={[
+          {
+            header: "ID",
+            render: (marca) => marca.id
+          },
+          {
+            header: "Nome",
+            render: (marca) => marca.nome
+          }
+        ]}
+        data={marcas}
+        onEdit={(marca) =>
+          window.alert(`Editar: ${marca.nome}`)
+        }
+        onDelete={setSelecionada}
+      />
 
-        <TextArea
-          label="Observações"
-          name="observacoes"
-          value={observacoes}
-          onChange={setObservacoes}
-        />
-
-        <div className="d-flex gap-2">
-          <Button
-            label="Salvar"
-            variant="success"
-            onClick={() => window.alert("Teste realizado!")}
-          />
-
-          <Button
-            label="Limpar"
-            variant="secondary"
-            onClick={limparFormulario}
-          />
-        </div>
-      </div>
+      <Modal
+        show={selecionada !== null}
+        title="Confirmar exclusão"
+        onClose={() => setSelecionada(null)}
+        onConfirm={confirmarExclusao}
+      >
+        Deseja excluir a marca {selecionada?.nome}?
+      </Modal>
     </main>
   );
 }
