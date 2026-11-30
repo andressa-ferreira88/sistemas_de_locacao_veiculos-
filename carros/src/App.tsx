@@ -2,28 +2,27 @@
 import {
   BrowserRouter,
   Routes,
-  Route,
-  Link,
-} from 'react-router-dom'
+  Route
+} from "react-router-dom";
 
-import { Home } from './pages/home'
+import { Navbar } from "./components/Navbar";
+import { Home } from "./pages/home";
 
 function App() {
   return (
     <BrowserRouter>
-      <nav className="navbar navbar-dark bg-dark">
-        <div className="container">
-          <Link className="navbar-brand" to="/">
-            Locadora de Veículos
-          </Link>
-        </div>
-      </nav>
+      <Navbar
+        title="Locadora de Veículos"
+        items={[
+          { label: "Início", path: "/" }
+        ]}
+      />
 
       <Routes>
         <Route path="/" element={<Home />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;
