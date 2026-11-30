@@ -1,32 +1,127 @@
-# React + TypeScript + Vite
+# Suzuka Veículos — Sistema de Locação de Veículos
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Sobre o projeto
 
-Currently, two official plugins are available:
+O Suzuka Veículos é um sistema web desenvolvido para o gerenciamento de uma locadora de veículos, permitindo administrar a frota, os clientes, as manutenções e todo o processo de locação e devolução.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+## Desenvolvedores
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Andressa Ferreira
 
-## Expanding the Oxlint configuration
+## Tecnologias utilizadas
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- React
+- TypeScript
+- Vite
+- React Router
+- Bootstrap
+- Axios
+- JSON Server
+- Git e GitHub
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Funcionalidades
+
+- Cadastro, consulta, edição e exclusão de marcas.
+- Gerenciamento de categorias e valores de diárias.
+- Cadastro de modelos vinculados a marcas e categorias.
+- Gerenciamento da frota de veículos.
+- Cadastro e gerenciamento de clientes.
+- Registro e consulta do histórico de manutenções.
+- Abertura de locações com cálculo automático do valor.
+- Geração automática de contratos.
+- Registro de vistorias de retirada e devolução.
+- Finalização de locações e atualização da quilometragem.
+- Registro de múltiplos pagamentos.
+- Emissão simulada de notas fiscais.
+- Consulta de locações por cliente e status.
+- Visualização detalhada das locações.
+- Consulta da disponibilidade dos veículos.
+
+## Regras de negócio
+
+- Um veículo não pode possuir mais de uma locação aberta simultaneamente.
+- A data de devolução prevista deve ser posterior à data de retirada.
+- Clientes com CNH vencida não podem realizar locações.
+- A quilometragem de devolução não pode ser inferior à quilometragem de retirada.
+- Notas fiscais somente podem ser emitidas para locações finalizadas, sendo permitida apenas uma nota por locação.
+- Registros com dependências não podem ser excluídos.
+- CPF, CNH, placa e chassi devem ser únicos em suas respectivas entidades.
+
+## Arquitetura
+
+O projeto utiliza uma arquitetura organizada em camadas, separando os componentes de interface, os modelos de dados, as páginas e os serviços responsáveis pela comunicação com a API.
+
+```text
+src/
+├── components/
+├── models/
+├── pages/
+├── service/
+├── App.tsx
+└── main.tsx
+
+db.json
+package.json
+README.md
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+A pasta `components` contém componentes reutilizáveis da interface. A pasta `models` contém as interfaces, tipos e valores iniciais das entidades. A pasta `pages` reúne as telas do sistema, enquanto a pasta `service` concentra as operações de comunicação com a API e as validações de negócio.
+
+## Como executar o projeto
+
+### Pré-requisitos
+
+- Node.js
+- npm
+- Git
+
+### Instalação
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/andressa-ferreira88/sistemas_de_locacao_veiculos-.git
+```
+
+Acesse a pasta do projeto e instale as dependências:
+
+```bash
+npm install
+```
+
+### Executando a API
+
+Em um terminal, execute:
+
+```bash
+npm run server
+```
+
+A API estará disponível em:
+
+http://localhost:3001
+
+### Executando o frontend
+
+Em outro terminal, execute:
+
+```bash
+npm run dev
+```
+
+A aplicação estará disponível, por padrão, em:
+
+http://localhost:5173
+
+### Verificação do código
+
+Para verificar a compilação e a qualidade do código:
+
+```bash
+npm run build
+npm run lint
+```
+
+
+
