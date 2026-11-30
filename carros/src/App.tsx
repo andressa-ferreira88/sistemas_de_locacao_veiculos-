@@ -11,6 +11,9 @@ import { Home } from "./pages/home";
 import { MarcaList } from "./pages/marcas/MarcaList";
 import { MarcaForm } from "./pages/marcas/MarcaForm";
 
+import { CategoriaList } from "./pages/categorias/CategoriaList";
+import { CategoriaForm } from "./pages/categorias/CategoriaForm";
+
 function App() {
   return (
     <BrowserRouter>
@@ -19,7 +22,8 @@ function App() {
         title="Locadora de Veículos"
         items={[
           { label: "Início", path: "/" },
-          { label: "Marcas", path: "/marcas" }
+          { label: "Marcas", path: "/marcas" },
+          { label: "Categorias", path: "/categorias" }
         ]}
       />
 
@@ -40,6 +44,21 @@ function App() {
         <Route
           path="/marcas/editar/:id"
           element={<MarcaForm />}
+        />
+
+        <Route
+          path="/categorias"
+          element={<CategoriaList />}
+        />
+
+        <Route
+          path="/categorias/novo"
+          element={<CategoriaForm />}
+        />
+
+        <Route
+          path="/categorias/editar/:id"
+          element={<CategoriaForm />}
         />
 
       </Routes>

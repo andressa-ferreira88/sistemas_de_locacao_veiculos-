@@ -1,10 +1,6 @@
 {
   "marcas": [
     {
-      "id": "1",
-      "nome": "Volkswagen"
-    },
-    {
       "nome": "fiat",
       "id": "NRAl7peoa_0"
     },
@@ -18,6 +14,11 @@
       "id": "1",
       "nome": "Econômico",
       "valorLocacao": 120
+    },
+    {
+      "nome": "caminhonete",
+      "valorLocacao": 50000000000,
+      "id": "dEtZHxJmzSo"
     }
   ],
   "modelos": [
@@ -25,7 +26,7 @@
       "id": "1",
       "nome": "Gol",
       "ano": 2024,
-      "marcaId": "1",
+      "marcaId": null,
       "categoriaId": "1"
     }
   ],

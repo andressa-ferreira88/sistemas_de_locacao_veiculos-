@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Input } from "../../components/Input";
@@ -36,7 +36,7 @@ export function MarcaForm() {
     }
   }, [id]);
 
-  async function salvar(event: FormEvent<HTMLFormElement>) {
+  async function salvar(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setErro("");
